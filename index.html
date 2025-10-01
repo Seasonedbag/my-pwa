@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+    <meta name="theme-color" content="#ffffff"/>
+    <title>Actual — Offline PWA</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="shortcut icon" href="/icons/icon-192.png">
+    <style>
+      html,body,#root{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#fff;color:#111;display:flex;align-items:center;justify-content:center}
+      .msg{max-width:720px;padding:24px;text-align:center}
+      a{color:inherit}
+    </style>
+  </head>
+  <body>
+    <div id="root" class="view">
+      <div class="msg">
+        <h1>Actual — Offline PWA</h1>
+        <p>This is the offline app bundle. The real app JavaScript is loaded from <code>/static/js/app.js</code>.</p>
+        <p>If the original app requires additional chunks or assets, parts of the app may not run. This package includes the uploaded JS chunk as <code>app.js</code> so you can try it offline.</p>
+        <p><strong>To run on your phone:</strong></p>
+        <ol style="text-align:left">
+          <li>Serve this folder over HTTP (most reliable). From a PC: <code>npx serve .</code> or <code>python -m http.server 3000</code> inside the build/ folder, then open the PC's IP on your phone.</li>
+          <li>Or install a local HTTP server app on Android (e.g. "Simple HTTP Server") and open <code>http://localhost:3000</code>.</li>
+          <li>Open the site in Chrome on the phone and choose "Add to Home screen" to install the PWA. It will work offline once resources are cached by the service worker.</li>
+        </ol>
+        <p><em>Note:</em> Some browsers require HTTPS or localhost for full PWA installability.</p>
+      </div>
+    </div>
+
+    <script>
+      // register service worker
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/service-worker.js').catch(function(err){
+          console.warn('ServiceWorker registration failed:', err);
+        });
+      }
+    </script>
+
+    <!-- App bundle (uploaded file copied to /static/js/app.js) -->
+    <script src="/static/js/app.js" defer></script>
+  </body>
+</html>
